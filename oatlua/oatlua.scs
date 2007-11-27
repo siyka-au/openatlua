@@ -1,0 +1,258 @@
+<ProjectFile>
+
+<Name>oatlua</Name>
+<Project
+Type="lib"
+API="ADL"
+GccStackSizeFactor="3"
+Version=""
+ScsVersion="1.0.0"
+GTS="GCC"
+MEM="256KB"
+OS="C:/OpenAT-500/OS/5.00.02"
+FW="C:/OpenAT-500/Firmware/B65f"
+IDE="dsp"
+Delivery=""
+ObjectDelivery=""
+/>
+
+<Flags>
+<Flag>__OAT_API_VERSION__=500</Flag>
+</Flags>
+
+<IncludePath>
+<IncPath ref="0">./itf</IncPath>
+<IncPath ref="1">../WIP/itf</IncPath>
+    </IncludePath>
+
+<NoPPIncludePath>
+</NoPPIncludePath>
+
+<SourcePath>
+<SrcPath ref="0" name="src - [.]">./src</SrcPath>
+<SrcPath ref="1" name="src_orig - [.]">./src_orig</SrcPath>
+<SrcPath ref="2" name="src_porting - [.]">./src_porting</SrcPath>
+</SourcePath>
+
+<ObjectPath>
+</ObjectPath>
+
+<LibraryPath>
+</LibraryPath>
+
+<Sources>
+<SrcFile ref="1">lapi.c</SrcFile>
+<SrcFile ref="1">lauxlib.c</SrcFile>
+<SrcFile ref="1">lbaselib.c</SrcFile>
+<SrcFile ref="1">lcode.c</SrcFile>
+<SrcFile ref="1">ldblib.c</SrcFile>
+<SrcFile ref="1">ldebug.c</SrcFile>
+<SrcFile ref="1">ldo.c</SrcFile>
+<SrcFile ref="1">ldump.c</SrcFile>
+<SrcFile ref="1">lfunc.c</SrcFile>
+<SrcFile ref="1">lgc.c</SrcFile>
+<SrcFile ref="1">linit.c</SrcFile>
+<SrcFile ref="1">llex.c</SrcFile>
+<SrcFile ref="1">lmem.c</SrcFile>
+<SrcFile ref="1">loadlib.c</SrcFile>
+<SrcFile ref="1">lobject.c</SrcFile>
+<SrcFile ref="1">lopcodes.c</SrcFile>
+<SrcFile ref="1">lparser.c</SrcFile>
+<SrcFile ref="1">lstate.c</SrcFile>
+<SrcFile ref="1">lstring.c</SrcFile>
+<SrcFile ref="1">lstrlib.c</SrcFile>
+<SrcFile ref="1">ltable.c</SrcFile>
+<SrcFile ref="1">ltablib.c</SrcFile>
+<SrcFile ref="1">ltm.c</SrcFile>
+<SrcFile ref="1">lundump.c</SrcFile>
+<SrcFile ref="1">lvm.c</SrcFile>
+<SrcFile ref="1">lzio.c</SrcFile>
+<SrcFile ref="2">luaw_at.c</SrcFile>
+<SrcFile ref="2">luaw_b64md5.c</SrcFile>
+<SrcFile ref="2">luaw_bearers.c</SrcFile>
+<SrcFile ref="2">luaw_channel.c</SrcFile>
+<SrcFile ref="2">luaw_core.c</SrcFile>
+<SrcFile ref="2">luaw_flash.c</SrcFile>
+<SrcFile ref="2">luaw_int.c</SrcFile>
+<SrcFile ref="2">luaw_main.c</SrcFile>
+<SrcFile ref="2">luaw_mem.c</SrcFile>
+<SrcFile ref="2">luaw_options.c</SrcFile>
+<SrcFile ref="2">luaw_sms.c</SrcFile>
+<SrcFile ref="2">luaw_sync.c</SrcFile>
+<SrcFile ref="2">luaw_tcp.c</SrcFile>
+<SrcFile ref="2">luaw_timer.c</SrcFile></Sources>
+
+<AsmSources>
+</AsmSources>
+
+<Headers>
+<IncFile ref="1">wip_wrapper.h</IncFile>
+    <IncFile ref="1">wip_udp.h</IncFile>
+    <IncFile ref="1">wip_tcp.h</IncFile>
+    <IncFile ref="1">wip_smtp.h</IncFile>
+    <IncFile ref="1">wip_readline.h</IncFile>
+    <IncFile ref="1">wip_queue.h</IncFile>
+    <IncFile ref="1">wip_pop3.h</IncFile>
+    <IncFile ref="1">wip_ping.h</IncFile>
+    <IncFile ref="1">wip_net.h</IncFile>
+    <IncFile ref="1">wip_mime.h</IncFile>
+    <IncFile ref="1">wip_md5.h</IncFile>
+    <IncFile ref="1">wip_inet.h</IncFile>
+    <IncFile ref="1">wip_http.h</IncFile>
+    <IncFile ref="1">wip_ftp.h</IncFile>
+    <IncFile ref="1">wip_file.h</IncFile>
+    <IncFile ref="1">wip_eth.h</IncFile>
+    <IncFile ref="1">wip_drv.h</IncFile>
+    <IncFile ref="1">wip_channel.h</IncFile>
+    <IncFile ref="1">wip_bearer.h</IncFile>
+    <IncFile ref="1">wip.h</IncFile>
+    <IncFile ref="0">wiplua.h</IncFile>
+    <IncFile ref="0">lzio.h</IncFile>
+    <IncFile ref="0">lvm.h</IncFile>
+    <IncFile ref="0">lundump.h</IncFile>
+    <IncFile ref="0">lualib.h</IncFile>
+    <IncFile ref="0">luaconf.h</IncFile>
+    <IncFile ref="0">lua.h</IncFile>
+    <IncFile ref="0">ltm.h</IncFile>
+    <IncFile ref="0">ltable.h</IncFile>
+    <IncFile ref="0">lstring.h</IncFile>
+    <IncFile ref="0">lstate.h</IncFile>
+    <IncFile ref="0">lparser.h</IncFile>
+    <IncFile ref="0">lopcodes.h</IncFile>
+    <IncFile ref="0">lobject.h</IncFile>
+    <IncFile ref="0">lmem.h</IncFile>
+    <IncFile ref="0">llimits.h</IncFile>
+    <IncFile ref="0">llex.h</IncFile>
+    <IncFile ref="0">lgc.h</IncFile>
+    <IncFile ref="0">lfunc.h</IncFile>
+    <IncFile ref="0">ldo.h</IncFile>
+    <IncFile ref="0">ldebug.h</IncFile>
+    <IncFile ref="0">lcode.h</IncFile>
+    <IncFile ref="0">lauxlib.h</IncFile>
+    <IncFile ref="0">lapi.h</IncFile>
+    </Headers>
+
+<Objects>
+</Objects>
+
+<Libraries>
+</Libraries>
+
+<Plugins>
+</Plugins>
+
+<Interface>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_apm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bases.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dbg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_io.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_list.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_os.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_remote.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_snd.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_stdio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_types.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_AppliInit.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdStackHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_RspHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_TimerHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_UnSoHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_call.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ctx.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_error.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_extint.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_flash.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_global.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gpio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_irq.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_memory.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_msg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_port.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_reg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_safe.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sim.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sms.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_str.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_traces.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_vs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_apm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bases.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dbg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_io.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_list.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_os.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_remote.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_snd.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_stdio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_types.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_AppliInit.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdStackHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_RspHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_TimerHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_UnSoHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_call.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ctx.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_error.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_extint.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_flash.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_global.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gpio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_irq.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_memory.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_msg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_port.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_reg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_safe.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sim.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sms.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_str.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_traces.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_vs.h</ItfFile>
+</Interface>
+
+<InterfaceDelivery>
+</InterfaceDelivery>
+
+</ProjectFile>

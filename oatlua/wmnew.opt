@@ -1,0 +1,5 @@
+ -pr C:/OpenAT-500/Plug-ins -adl -lib -inc ../WIP/itf -src ./src_orig -src ./src_porting
+ -ide dsp
+ -gts GCC
+ -os C:/OpenAT-500/OS/5.00.02
+ -fw C:/OpenAT-500/Firmware/B65f
