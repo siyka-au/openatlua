@@ -17,14 +17,13 @@ ObjectDelivery=""
 />
 
 <Flags>
-<Flag>__OATLUA_PLUGIN_VERSION__=0</Flag>
-<Flag>__WIP_PLUGIN_VERSION__=0</Flag>
-<Flag>__WIPFCM_PLUGIN_VERSION__=0</Flag>
+<Flag>__WIP_PLUGIN_VERSION__=200</Flag>
 <Flag>__OAT_API_VERSION__=500</Flag>
 </Flags>
 
 <IncludePath>
-</IncludePath>
+<IncPath ref="0">../oatlua/itf</IncPath>
+    </IncludePath>
 
 <NoPPIncludePath>
 </NoPPIncludePath>
@@ -37,6 +36,7 @@ ObjectDelivery=""
 </ObjectPath>
 
 <LibraryPath>
+<LibPath ref="0" type="root">../oatlua</LibPath>
 </LibraryPath>
 
 <Sources>
@@ -46,18 +46,41 @@ ObjectDelivery=""
 </AsmSources>
 
 <Headers>
-</Headers>
+<IncFile ref="0">wiplua.h</IncFile>
+    <IncFile ref="0">lzio.h</IncFile>
+    <IncFile ref="0">lvm.h</IncFile>
+    <IncFile ref="0">lundump.h</IncFile>
+    <IncFile ref="0">lualib.h</IncFile>
+    <IncFile ref="0">luaconf.h</IncFile>
+    <IncFile ref="0">lua.h</IncFile>
+    <IncFile ref="0">ltm.h</IncFile>
+    <IncFile ref="0">ltable.h</IncFile>
+    <IncFile ref="0">lstring.h</IncFile>
+    <IncFile ref="0">lstate.h</IncFile>
+    <IncFile ref="0">lparser.h</IncFile>
+    <IncFile ref="0">lopcodes.h</IncFile>
+    <IncFile ref="0">lobject.h</IncFile>
+    <IncFile ref="0">lmem.h</IncFile>
+    <IncFile ref="0">llimits.h</IncFile>
+    <IncFile ref="0">llex.h</IncFile>
+    <IncFile ref="0">lgc.h</IncFile>
+    <IncFile ref="0">lfunc.h</IncFile>
+    <IncFile ref="0">ldo.h</IncFile>
+    <IncFile ref="0">ldebug.h</IncFile>
+    <IncFile ref="0">lcode.h</IncFile>
+    <IncFile ref="0">lauxlib.h</IncFile>
+    <IncFile ref="0">lapi.h</IncFile>
+    </Headers>
 
 <Objects>
 </Objects>
 
 <Libraries>
+<LibFile ref="0" type="prefixed">oatlua</LibFile>
 </Libraries>
 
 <Plugins>
-<UsePlugin>D:/fft/src/dim/openatlua/oatlua-65-gcc-256K/Plug-ins/WIPFCM/0.00.01</UsePlugin>
-<UsePlugin>D:/fft/src/dim/openatlua/oatlua-65-gcc-256K/Plug-ins/WIP/0.00.01</UsePlugin>
-<UsePlugin>D:/fft/src/dim/openatlua/oatlua-65-gcc-256K/Plug-ins/OATLUA/0.00.01</UsePlugin>
+<UsePlugin>C:/OpenAT-500/Plug-ins/WIP/2.00.23</UsePlugin>
 </Plugins>
 
 <Interface>

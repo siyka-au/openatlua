@@ -251,8 +251,8 @@ static int name2bopt(char *name, optType_e *type){
     CASE(IP_DNS1, "ip_dns1", ADDR);
     CASE(IP_DNS2, "ip_dns2", ADDR);
     CASE(IP_DST_ADDR, "ip_dst_addr", ADDR);
-    CASE(IP_GW, "ip_gw", ADDR);
-    CASE(IP_NETMASK, "ip_netmask", ADDR);
+//    CASE(IP_GW, "ip_gw", ADDR);
+//    CASE(IP_NETMASK, "ip_netmask", ADDR);
     CASE(IP_SETDNS, "ip_setdns", BOOL);
     CASE(IP_SETGW, "ip_setgw", BOOL);
     break;

@@ -17,12 +17,12 @@ ObjectDelivery=""
 />
 
 <Flags>
+<Flag>__WIP_PLUGIN_VERSION__=200</Flag>
 <Flag>__OAT_API_VERSION__=500</Flag>
 </Flags>
 
 <IncludePath>
 <IncPath ref="0">./itf</IncPath>
-<IncPath ref="1">../WIP/itf</IncPath>
     </IncludePath>
 
 <NoPPIncludePath>
@@ -86,27 +86,7 @@ ObjectDelivery=""
 </AsmSources>
 
 <Headers>
-<IncFile ref="1">wip_wrapper.h</IncFile>
-    <IncFile ref="1">wip_udp.h</IncFile>
-    <IncFile ref="1">wip_tcp.h</IncFile>
-    <IncFile ref="1">wip_smtp.h</IncFile>
-    <IncFile ref="1">wip_readline.h</IncFile>
-    <IncFile ref="1">wip_queue.h</IncFile>
-    <IncFile ref="1">wip_pop3.h</IncFile>
-    <IncFile ref="1">wip_ping.h</IncFile>
-    <IncFile ref="1">wip_net.h</IncFile>
-    <IncFile ref="1">wip_mime.h</IncFile>
-    <IncFile ref="1">wip_md5.h</IncFile>
-    <IncFile ref="1">wip_inet.h</IncFile>
-    <IncFile ref="1">wip_http.h</IncFile>
-    <IncFile ref="1">wip_ftp.h</IncFile>
-    <IncFile ref="1">wip_file.h</IncFile>
-    <IncFile ref="1">wip_eth.h</IncFile>
-    <IncFile ref="1">wip_drv.h</IncFile>
-    <IncFile ref="1">wip_channel.h</IncFile>
-    <IncFile ref="1">wip_bearer.h</IncFile>
-    <IncFile ref="1">wip.h</IncFile>
-    <IncFile ref="0">wiplua.h</IncFile>
+<IncFile ref="0">wiplua.h</IncFile>
     <IncFile ref="0">lzio.h</IncFile>
     <IncFile ref="0">lvm.h</IncFile>
     <IncFile ref="0">lundump.h</IncFile>
@@ -139,6 +119,7 @@ ObjectDelivery=""
 </Libraries>
 
 <Plugins>
+<UsePlugin>C:/OpenAT-500/Plug-ins/WIP/2.00.23</UsePlugin>
 </Plugins>
 
 <Interface>

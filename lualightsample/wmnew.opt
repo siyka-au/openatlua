@@ -1,4 +1,4 @@
- -pr C:/OpenAT-500/Plug-ins -adl -app -mem 256KB -inc ../WIP/itf -rootlib ../WIP -libpref wip -inc ../oatlua/itf -rootlib ../oatlua -libpref oatlua -inc ../wipfcm/itf -rootlib ../wipfcm -libpref wipfcm
+ -pr C:/OpenAT-500/Plug-ins -plugin WIP/2.00.23 -adl -app -mem 256KB -inc ../oatlua/itf -rootlib ../oatlua -libpref oatlua
  -ide dsp
  -gts GCC
  -os C:/OpenAT-500/OS/5.00.02

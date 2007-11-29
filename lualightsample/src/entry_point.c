@@ -132,7 +132,8 @@ void appli_entry_point( adl_InitType_e InitType ) {
   else         wip_debug( "\n *** Fucked-up memory pools! ***\n\n");    
 #endif
 
-  wip_logEvents = TRUE;
+  // Doesn't work on all WIP versions:
+  //wip_logEvents = TRUE;
 
   luaW_start( initializers); /* Start Lua engine */
   luaW_atLuaCmdSubscribe(); /* Register AT command AT+LUA */

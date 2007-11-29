@@ -156,10 +156,11 @@ void adl_main ( adl_InitType_e InitType ) {
                         32*K, 16, 28,   64*K, 20, 32,
                         32*K, 49, 76,   0);
   if( OK == r) wip_debug( "[LUAW][MEM] memory pools ready\n");    
-  else         wip_debug( "\n *** Fucked-up memory pools! ***\n\n");    
+  else         wip_debug( "\n *** Fscked-up memory pools! ***\n\n");    
 #endif
 
-  wip_logEvents = TRUE;
+  // Not compatible with older WIP versions:
+  // wip_logEvents = TRUE;
 
   luaW_start( initializers); /* Start Lua engine */
 
