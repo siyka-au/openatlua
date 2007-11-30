@@ -1,0 +1,153 @@
+<ProjectFile>
+
+<Name>lualightsample</Name>
+<Project
+Type="bin"
+API="ADL"
+GccStackSizeFactor="3"
+Version=""
+ScsVersion="1.0.0"
+GTS="GCC"
+MEM="256KB"
+OS="C:/OpenAT-500/OS/5.00.02"
+FW="C:/OpenAT-500/Firmware/B65f"
+IDE="dsp"
+Delivery=""
+ObjectDelivery=""
+/>
+
+<Flags>
+<Flag>__WIP_PLUGIN_VERSION__=200</Flag>
+<Flag>__OAT_API_VERSION__=500</Flag>
+</Flags>
+
+<IncludePath>
+<IncPath ref="0">../oatlua/itf</IncPath>
+    </IncludePath>
+
+<NoPPIncludePath>
+</NoPPIncludePath>
+
+<SourcePath>
+<SrcPath ref="0" name="src - [.]">./src</SrcPath>
+</SourcePath>
+
+<ObjectPath>
+</ObjectPath>
+
+<LibraryPath>
+<LibPath ref="0" type="root">../oatlua</LibPath>
+</LibraryPath>
+
+<Sources>
+<SrcFile ref="0">appli.c</SrcFile>
+<SrcFile ref="0">cfg_gprs.c</SrcFile>
+<SrcFile ref="0">cfg_gsm_client.c</SrcFile>
+<SrcFile ref="0">cfg_gsm_server.c</SrcFile>
+<SrcFile ref="0">cfg_uart_client.c</SrcFile>
+<SrcFile ref="0">cfg_uart_server.c</SrcFile>
+<SrcFile ref="0">entry_point.c</SrcFile>
+<SrcFile ref="0">shell_light.c</SrcFile></Sources>
+
+<AsmSources>
+</AsmSources>
+
+<Headers>
+<IncFile ref="0">wiplua.h</IncFile>
+    <IncFile ref="0">lzio.h</IncFile>
+    <IncFile ref="0">lvm.h</IncFile>
+    <IncFile ref="0">lundump.h</IncFile>
+    <IncFile ref="0">lualib.h</IncFile>
+    <IncFile ref="0">luaconf.h</IncFile>
+    <IncFile ref="0">lua.h</IncFile>
+    <IncFile ref="0">ltm.h</IncFile>
+    <IncFile ref="0">ltable.h</IncFile>
+    <IncFile ref="0">lstring.h</IncFile>
+    <IncFile ref="0">lstate.h</IncFile>
+    <IncFile ref="0">lparser.h</IncFile>
+    <IncFile ref="0">lopcodes.h</IncFile>
+    <IncFile ref="0">lobject.h</IncFile>
+    <IncFile ref="0">lmem.h</IncFile>
+    <IncFile ref="0">llimits.h</IncFile>
+    <IncFile ref="0">llex.h</IncFile>
+    <IncFile ref="0">lgc.h</IncFile>
+    <IncFile ref="0">lfunc.h</IncFile>
+    <IncFile ref="0">ldo.h</IncFile>
+    <IncFile ref="0">ldebug.h</IncFile>
+    <IncFile ref="0">lcode.h</IncFile>
+    <IncFile ref="0">lauxlib.h</IncFile>
+    <IncFile ref="0">lapi.h</IncFile>
+    </Headers>
+
+<Objects>
+</Objects>
+
+<Libraries>
+<LibFile ref="0" type="prefixed">oatlua</LibFile>
+</Libraries>
+
+<Plugins>
+<UsePlugin>C:/OpenAT-500/Plug-ins/WIP/2.00.23</UsePlugin>
+</Plugins>
+
+<Interface>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_apm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bases.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_dbg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_io.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_list.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_os.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_remote.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_snd.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_stdio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/basic/wm_types.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_AppliInit.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_CmdStackHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_RspHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_TimerHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_UnSoHandler.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ad.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_at.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_bus.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_call.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_ctx.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_dac.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_error.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_extint.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_fcm.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_flash.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_global.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gpio.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_gprs.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_irq.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_memory.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_msg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_osa.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_port.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_reg.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_rtc.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_safe.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sctu.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sem.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sim.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_sms.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_str.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_traces.h</ItfFile>
+<ItfFile>C:/OpenAT-500/OS/5.00.02/ADL/itf/adl_vs.h</ItfFile>
+</Interface>
+
+<InterfaceDelivery>
+</InterfaceDelivery>
+
+</ProjectFile>
