@@ -50,13 +50,17 @@ end
 ]]
 
 
+at = { }
+setmetatable(at,at)
+function at.__call(_, ...) return at.run(...) end
+
 ------------------------------------------------------------------------------
 -- function at()
 ------------------------------------------------------------------------------
 --  Object: run an arbitrary AT command
 --  Return: a table of every lines generated as an answer to the command.
 ------------------------------------------------------------------------------
-local function at(fmt, ...)
+function at.run(fmt, ...)
 
    -- Wait for pending AT commands to terminate, then reserve my turn
    while proc.at_cmd_running do wait ("at", "done") end
@@ -82,9 +86,11 @@ local function at(fmt, ...)
    return result
 end
 
---[[
+local at_handlers = { }
+internal.at_handlers = at_handlers
+
 -- Cut lines into separate arguments
-local function at_parse(result)
+function at.parse(result)
    for k=1, #result do
       local resp = result[k]
       local a, i = resp:match "^%+([^:]+):()"
@@ -110,4 +116,69 @@ local function at_parse(result)
    end
    return result
 end
-]]
+
+
+function at.subscribe (name, o, handler)
+   -- Translate options into a bitfield integer [type]
+   if type(o)=='string' then o={[o]=true} end
+   local type = 0
+   for k, v in ipairs(o) do o[v] = true end
+   if o.min then
+      assert (o,min<16, "min number of args must be in 0...15")
+      type = type + o.min
+   end
+   if o.max then
+      assert (o.max<16, "max number of args must be in 0...15")
+      type = type + 16*o.max
+   else
+      type = type + 15*16
+   end
+   if o.para then type=type+256  end
+   if o.test then type=type+512  end
+   if o.read then type=type+1024 end
+   if o.act  then type=type+2048 end
+   if o.root then error "Root commands not implemented"; type=type+4096 end
+
+   local r = internal.at_subscribe(name, type)
+
+   at_handlers[name:lower()] = handler
+   if r~= 0 then error("AT command subscription error #"..r) end
+end
+
+at.unsubscribe = internal.at_unsubscribe
+
+local portname2num = {
+   NONE  = 0,
+   UART1 = 1,
+   UART2 = 2,
+   USB   = 3,
+   UART11 = 17,
+   UART12 = 18,
+   UART13 = 19,
+   UART14 = 20,
+   UART21 = 21,
+   UART22 = 22,
+   UART23 = 23,
+   UART24 = 24
+}
+
+-- e.g. at.response('UART1', 'RSP', "x=%i\r\n", x)
+function at.response(portname, t, fmt, ...)
+   local msg = string.format(fmt, ...)
+   local port = portname2num[portname] or error "Unknown port"
+   port=port*256  -- port <<= 8
+   if     t=='rsp' then port=port+1
+   elseif t=='uns' then port=port+2
+   elseif t=='int' then port=port+4
+   else   error("bad response type "..t) end
+   internal.at_send_response(port, msg)
+end
+
+function internal.at_subscribe_evh (p)
+   p.name = p.str:match"^([^?=\r\n\s;]+)":lower()
+   local f = at_handlers[p.name]
+   if type(f)=='table' then f=f[p.type] end
+   if not f then error ("No AT parser for command "..p.name) end
+   f(p, unpack(p.params or { }))
+end
+
