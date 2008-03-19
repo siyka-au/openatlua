@@ -81,7 +81,13 @@ function l(...)
    print ("Done. Lua VM uses "..gc().." bytes.")
 end
 
-sms = { send = internal.sms_send }
+sms       = { send        = internal.sms_send }
+watchdog  = { sleep       = internal.watchdog_sleep;
+              awake       = internal.watchdog_awake }
+varispeed = { boost       = internal.varispeed_boost;
+              standard    = internal.varispeed_standard;
+              unsubscribe = internal.varispeed_unsubscribe }
+
 function printf(...) return print(string.format(...)) end
 
 do -- Load BOOT and run BOOT.main

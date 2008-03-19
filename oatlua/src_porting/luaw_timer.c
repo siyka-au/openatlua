@@ -120,6 +120,51 @@ static int api_set_timer( lua_State *L) {
   return 1;
 }
 
+
+#if __OAT_API_VERSION__ >= 600
+
+int api_watchdog_sleep( lua_State *L) {
+  int duration = luaL_checknumber( L, 1);
+  int result   = adl_wdPut2Sleep( ADL_TMR_S_TO_TICK( duration/10));
+  lua_pushnumber( L, result);
+  return 1;
+}
+
+int api_watchdog_awake( lua_State *L) {
+  int result = adl_wdAwake ();
+  lua_pushnumber( L, result);
+  return 1;
+}
+
+#define VS_HANDLE_UNSUBSCRIBED -123
+static int vs_handle = VS_HANDLE_UNSUBSCRIBED;
+
+int api_varispeed_boost( lua_State *L) {
+  if( VS_HANDLE_UNSUBSCRIBED == vs_handle) vs_handle = adl_vsSubscribe();
+  if( vs_handle < 0) { lua_pushboolean( L, FALSE); return 1; }
+  adl_vsSetClockMode( vs_handle, ADL_VS_MODE_BOOST);
+  lua_pushboolean( L, TRUE);
+  return 1;
+}
+
+int api_varispeed_standard( lua_State *L) {
+  if( VS_HANDLE_UNSUBSCRIBED == vs_handle) vs_handle = adl_vsSubscribe();
+  if( vs_handle < 0) { lua_pushboolean( L, FALSE); return 1; }
+  adl_vsSetClockMode( vs_handle, ADL_VS_MODE_STANDARD);
+  lua_pushboolean( L, TRUE); 
+  return 1;
+}
+
+int api_varispeed_unsubscribe( lua_State *L) {
+  if( vs_handle < 0) { lua_pushboolean( L, FALSE); return 1; }
+  adl_vsUnsubscribe( vs_handle);
+  vs_handle = VS_HANDLE_UNSUBSCRIBED;
+  lua_pushboolean( L, TRUE); 
+  return 1;
+}
+
+#endif
+
 int luaopen_timer( lua_State *L) {
   lua_getglobal( L, "proc");
   lua_newtable(  L);
@@ -129,6 +174,13 @@ int luaopen_timer( lua_State *L) {
   lua_getglobal( L, "internal");
   REG( set_timer);
   REG( stop_timer);
+#if __OAT_API_VERSION__ >= 600
+  REG( watchdog_sleep);
+  REG( watchdog_awake);
+  REG( varispeed_boost);
+  REG( varispeed_standard);
+  REG( varispeed_unsubscribe);
+#endif
   lua_pop( L, 1); // Drop internal
   return 0;
 #undef REG
