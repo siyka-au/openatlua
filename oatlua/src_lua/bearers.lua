@@ -78,7 +78,7 @@ end
 function BEARER:close()
    if debug.getfenv(self).state == "IP_CONNECTED" then 
       internal.bearer_stop(self)
-      wait(self,"STOPPED")
+      wait(self.name, "STOPPED")
    end
    internal.bearer_close(self)
 end
