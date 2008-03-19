@@ -60,8 +60,8 @@
 #define PPP_BEARER        "UART2"
 #define PPP_USER          "wipuser"
 #define PPP_PASSWORD      "123456"
-#define PPP_LOCAL_STRADDR "192.168.1.4" /* Module's address     */
-#define PPP_DEST_STRADDR  "192.168.1.5" /* PPP client's address */
+#define PPP_LOCAL_STRADDR "192.168.192.4" /* Module's address     */
+#define PPP_DEST_STRADDR  "192.168.192.5" /* PPP client's address */
 
 
 #define ASSERT( pred) \
