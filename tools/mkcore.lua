@@ -1,11 +1,11 @@
-OUTPUT_FILE   = '../src_porting/luaw_core.c'
+OUTPUT_FILE   = '../oatlua/src_porting/luaw_core.c'
+LUA_SRC_DIR   = "../oatlua/src_lua"
+COMPILER      = "luac51int"
+STRIP         = true 
 LINE_SIZE     = 16
 LUA_FILES     = { "strict", "scheduling", "channels", 
                   "tcp", "shell", "flash_read", "flash_write", 
                   "misc", "at", "print", "bearers", "rawflash" }
-COMPILER      = "luac51int"
-STRIP         = true 
-
 FILE_PREFIX = 
 [================================================[
 /* This file contains precompiled Lua chunks, and should not be 
@@ -61,7 +61,7 @@ function main()
    output:write(FILE_PREFIX)
    for _, name in ipairs (LUA_FILES) do
       print("\t"..name)
-      local src_file = "../src_lua/"..name..".lua"
+      local src_file = LUA_SRC_DIR.."/"..name..".lua"
       local dst_file  = "tmp/"..name..".luac"
       -- Compile lua -> luac
       os.execute (string.format ("%s %s -o %s %s", 
