@@ -30,7 +30,7 @@
 local SHELL = {
    state    = "dead",
    channel  = nil,
-   SNATCH   = true, 
+   snatch   = true, 
    prompt   = "$ ",
    prompt2  = "+ ",
    greeting = "Lua interactive shell\r\n" }
@@ -44,6 +44,12 @@ local esc_IAC_regexp = ("X[Y-Z]?.")
 ]]
 
 local esc_IAC_regexp = ("\255[\251-\254]?.")
+
+local function write_prompt(p)
+   p=p or SHELL.prompt
+   if type(p)=='function' then p=p() end
+   SHELL.channel:write(p)
+end
 
 local function try_to_compile_and_run()
 
@@ -63,9 +69,10 @@ local function try_to_compile_and_run()
    -- can't compile --
    if not code then 
       if msg:match "<eof>" then -- incomplete
-         SHELL.channel:write (SHELL.prompt2)
+         write_prompt(SHELL.prompt2)
       else -- compile error
-         SHELL.channel:write ("Compilation error: ", msg, "\r\n", SHELL.prompt) 
+         SHELL.channel:write ("Compilation error: ", msg, "\r\n")
+         write_prompt()
          SHELL.lines    = { }
          SHELL.parallel = false
       end
@@ -78,7 +85,7 @@ local function try_to_compile_and_run()
                            for i, x in ipairs{code()} do results[i] = x end
                         end)
       if SHELL.parallel then 
-         SHELL.channel:write (SHELL.prompt)
+         write_prompt()
       else
          SHELL.foreground = task 
       end
@@ -92,7 +99,7 @@ end
 
 local function action_loop()
    local parallel = false
-   SHELL.channel:write (SHELL.prompt)
+   write_prompt()
    while true do
       local _, ev, task, results = wait('shell', 
          { 'interrupt', 'background', 'eof', 'line', 'done' })
@@ -104,14 +111,15 @@ local function action_loop()
                                  tostring(SHELL.foreground),
                                  "!\r\n")
          end
-         SHELL.channel:write (SHELL.prompt)
+         write_prompt()
          SHELL.foreground = nil
          SHELL.lines      = { }
          SHELL.parallel   = false
 
       elseif ev == 'background' and SHELL.foreground then
          SHELL.channel:write ("Put task ", tostring(SHELL.foreground),
-                              " in background\r\n", SHELL.prompt)
+                              " in background\r\n");
+         write_prompt()
          SHELL.foreground = nil
          SHELL.lines = { }
 
@@ -129,7 +137,7 @@ local function action_loop()
             SHELL.channel:write "= "
             SHELL.print(x)
          end
-         SHELL.channel:write (SHELL.prompt)
+         write_prompt()
          if #SHELL.lines > 0 then try_to_compile_and_run() end
       end
    end         
@@ -165,7 +173,7 @@ end
 ------------------------------------------------------------------------------
 function SHELL.run (channel)
    if SHELL.channel then
-      if SHELL.SNATCH then 
+      if SHELL.snatch then 
          SHELL.channel:write("\r\nShell snatched!\r\n")
          channel:write("(Snatching channel)\r\n")
          SHELL.channel:close()
