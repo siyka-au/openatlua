@@ -135,6 +135,7 @@ static int api_ftp_client( lua_State *L) {
   return 1;
 }
 
+/* internal.udp(local_port_number?, peer_id_addr?, peer_port?) */
 static int api_udp( lua_State *L) {
   int   local_port = luaL_optint( L, 1, 0);
   char *peer_addr  = luaL_optstring( L, 2, NULL);
@@ -175,6 +176,7 @@ static int api_udp_rcvfrom( lua_State *L) {
   int   nread, bufsize;
 
   wip_getOpts( c, WIP_COPT_NREAD, & bufsize, WIP_COPT_END);
+  if( ! bufsize) return 0;
   buffer = adl_memGet( bufsize);
   if( ! buffer) return 0;
   nread = wip_readOpts( c, buffer, bufsize,
@@ -187,7 +189,7 @@ static int api_udp_rcvfrom( lua_State *L) {
   adl_memRelease(   buffer);
   lua_pushstring(  L, peer_addr);
   lua_pushinteger( L, peer_port);
-  return 1;
+  return 4;
 }
 
 static int api_ping( lua_State *L) {
