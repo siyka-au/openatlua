@@ -26,7 +26,9 @@ mt.__newindex = function (t, n, v)
 end
   
 mt.__index = function (t, n)
-  if not mt.__declared[n] and debug.getinfo(2, "S").what ~= "C" then
+  if not mt.__declared[n] 
+  and debug.getinfo(2, "S").what ~= "C" 
+  and __strict then
     error("variable '"..n.."' is not declared", 2)
   end
   return rawget(t, n)
@@ -38,3 +40,5 @@ function global(...)
       mt.__declared[v] = true
    end
 end
+
+__strict=true
