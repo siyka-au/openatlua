@@ -116,7 +116,8 @@ function CHANNEL:peek()
    return self:_get_buffer()
 end
 
-local function read_n (c, n)
+local function read_n (c, n, timeout)
+-- FIXME: HANDLE TIMTOUT!
    local acc = { }
    local b = c:_get_buffer()
    while true do
@@ -149,7 +150,8 @@ end
 --  Object :  Read the channel's content until it closes or crashes.        --
 --  Return :  The channel's whole content, as a table of strings.           --
 ------------------------------------------------------------------------------
-local function read_all (c)
+local function read_all (c, timeout)
+--FIXME: HANDLE TIMEOUT!
    while true do
       c:_fill_buffer()
       if not c:_wait_read() then
@@ -192,8 +194,10 @@ end
 ------------------------------------------------------------------------------
 -- FIXME: if EOL_PATTERN is more than one char, we need to handle the
 --        case where it spans over several segments.
-local function read_line (c)
+local function read_line (c, timeout)
    local buffer, i = c:_get_buffer(), 1
+
+--FIXME: HANDLE TIMEOUT!
 
    -------------------------------------------------------------------
    -- Loop until a line is read or the channel closes
@@ -303,16 +307,16 @@ end
 --                    | x |   |   |                                         --
 ----------------------+---+---+---+-------------------------------------------
 ------------------------------------------------------------------------------
-function CHANNEL:read(x)
+function CHANNEL:read(x, timeout)
    if x==nil or x==0 then return table.concat (read_available (self))
-   elseif x=="*l"    then return table.concat (read_line (self))
-   elseif x=="*a"    then return table.concat (read_all  (self))
+   elseif x=="*l"    then return table.concat (read_line (self, timeout))
+   elseif x=="*a"    then return table.concat (read_all  (self, timeout))
    elseif x=="b"     then return read_available (self)
-   elseif x=="*lb"   then return read_line (self)
-   elseif x=="*ab"   then return read_all  (self)
+   elseif x=="*lb"   then return read_line (self, timeout)
+   elseif x=="*ab"   then return read_all  (self, timeout)
    elseif type(x) == "number" then 
-      if x>0 then return table.concat (read_n (self, x))
-      else return read_n (self, -x) end
+      if x>0 then return table.concat (read_n (self, x, timeout))
+      else return read_n (self, -x, timeout) end
    else   error "channel:read(): invalid parameter" end
 end
 
