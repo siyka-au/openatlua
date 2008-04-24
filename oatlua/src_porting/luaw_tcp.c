@@ -210,23 +210,21 @@ static int api_ping( lua_State *L) {
   return 1;
 }
 
-#ifdef OATLUA_DISABLE_WIP_FCM
-
-static int api_fcm( lua_State *L) {
-  lua_pushstring( L, "wip_fcm disabled");
-  return 1;
-}
-
-#else /* wip_fcm not disabled */
-
-/* Prototype of the WIP FCM function */
-extern wip_channel_t wip_FCMCreate( char *name, wip_eventHandler_f evh, void *ctx);
+#if __OAT_API_VERSION__ >= 600 /* wip_fcm available */
+#include "wip_fcm.h"
   
 static int api_fcm( lua_State *L) {
   char *name = luaL_checkstring( L, 1);
   wip_channel_t c = wip_FCMCreate( name, luaW_evh_signal, NULL);
   luaW_newchannel( L, c);
   return 1;
+}
+
+#else /* no FCM channels! */
+
+  
+static int api_fcm( lua_State *L) {
+  luaL_error( L, "FCM channels not supported"); return 0;
 }
 #endif
 

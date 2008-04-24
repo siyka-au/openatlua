@@ -1,9 +1,6 @@
 #ifndef __WIPLUA_H_INCLUDED__
 #define __WIPLUA_H_INCLUDED__
 
-/* Remove dependency to WIP FCM */
-#define OATLUA_DISABLE_WIP_FCM
-
 #include "adl_global.h"
 #include "wip.h"
 #include "wip_smtp.h"
